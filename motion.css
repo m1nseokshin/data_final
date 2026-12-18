@@ -1,6 +1,6 @@
 /* 모션과 10장 앱 화면. 덱 본체는 무채색을 지키고, 파랑은 .aps 안의 앱 화면에만 쓴다.
    모든 움직임은 .slide.on 아래에 걸어 장표에 들어올 때마다 다시 재생된다.
-   ?lite 와 prefers-reduced-motion 에서는 움직임 없이 마지막 모습만 보인다. */
+   ?lite 에서는 움직임 없이 마지막 모습만 보인다. 발표용이라 PC의 '움직임 줄이기' 설정은 따르지 않는다. */
 
 @keyframes dotIn{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -26,7 +26,7 @@
 /* 고리 원은 파동이 시작되기 전까지 보이지 않아야 한다(기본 스타일이 없으면 검은 점으로 보인다) */
 .scp .ring{fill:none;stroke:var(--ink);stroke-width:2.5;opacity:0;pointer-events:none}
 
-@media (prefers-reduced-motion:no-preference){
+@media all{
 /* 3장: 사진이 천천히 다가온다 */
 .on .hk img{animation:kb 9s cubic-bezier(.2,.7,.2,1) both}
 

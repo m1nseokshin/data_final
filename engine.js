@@ -54,7 +54,8 @@ function counts(s){if(LITE)return;$$('[data-count]',s).forEach(el=>{const to=+el
    dunes: a grain landscape (thousands of dots on drifting sine ridges, lit from the left)
    dust:  slow drifting specks. Both are drawn under the slides and only run while a dark slide asks for them. */
 const pf=$('#pf'),pc=pf.getContext('2d'),PF={mode:'',raf:0,t0:0,stop:0,pts:[]};
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 발표용이라 PC의 '움직임 줄이기'(윈도우 애니메이션 효과 끔 등) 설정과 상관없이 움직인다
+const reduceMotion=false;
 function pfSeed(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function pfBuild(mode){
   const r=pfSeed(mode==='dunes'?7:19),n=Math.round(mode==='dunes'?22000*Math.min(2,V.w/1920*Math.sqrt(1+V.y/450)):900*Math.min(3,V.w*V.h/2073600)),p=[];

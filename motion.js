@@ -3,7 +3,8 @@
 (()=>{
 const D=window.MOTION_DATA;
 const LITE=/[?&]lite\b/.test(location.search);
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 발표용이라 PC의 '움직임 줄이기' 설정과 상관없이 움직인다
+const RM=false;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 // 5장 가중치: 음수 막대는 오른쪽 끝에서 자라고, 신뢰구간 선은 길이를 1로 맞춘다
 $$('.wgt rect.wb').forEach(r=>{if(+r.getAttribute('x')<399)r.classList.add('neg')});
